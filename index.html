@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>LUDVROL· Tienda</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap"
+        rel="stylesheet">
+    <script>try{var t=localStorage.getItem("ludvrol_tema");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+    <header><button class="menubtn" id="menubtn" aria-label="Abrir menú de categorías">☰ Menú</button>
+        <div class="logo">LUDVROL</div>
+        <div class="themesw" role="radiogroup" aria-label="Tema de la página">
+            <input type="radio" name="theme" id="th-auto" checked><label for="th-auto" title="Automático (según tu dispositivo)"><span aria-hidden="true">◐</span><span class="sr">Tema automático</span></label>
+            <input type="radio" name="theme" id="th-light"><label for="th-light" title="Tema claro"><span aria-hidden="true">☀&#xFE0E;</span><span class="sr">Tema claro</span></label>
+            <input type="radio" name="theme" id="th-dark"><label for="th-dark" title="Tema oscuro"><span aria-hidden="true">☾</span><span class="sr">Tema oscuro</span></label>
+        </div><button class="cartbtn" id="open">Carrito (<span id="count">0</span>)</button>
+    </header>
+
+    <div class="layout">
+        <nav class="side" id="side" aria-label="Categorías">
+            <div class="sidehead"><strong>Categorías</strong><button class="sideclose" id="sideclose"
+                    aria-label="Cerrar menú">Cerrar ×</button></div>
+            <div class="menu" id="menu"></div>
+        </nav>
+        <div class="content">
+            <section class="hero">
+                <h1 id="ptitle">Todos los productos</h1>
+                <p id="pcount"></p>
+            </section>
+            <main class="grid" id="grid"></main>
+            <nav class="pager" id="pager" aria-label="Páginas"></nav>
+            <div class="dm" id="dm"><button class="back" id="back">← Volver</button>
+                <div class="dbox" role="dialog" aria-modal="true" aria-labelledby="dname"><button class="dclose"
+                        id="dclose" aria-label="Cerrar detalle">×</button>
+                    <div class="gal">
+                        <div class="pic" id="dpic"></div><button class="nav" id="gprev"
+                            aria-label="Imagen anterior">‹</button><button class="nav r" id="gnext"
+                            aria-label="Imagen siguiente">›</button>
+                    </div>
+                    <div class="thumbs" id="thumbs"></div>
+                    <div class="dbody">
+                        <h2 id="dname"></h2><span class="code" id="dcode"></span><span class="price" id="dprice"></span>
+                        <p id="ddesc"></p><div id="dopts"></div><p class="err" id="derr" role="alert"></p><button class="add" id="dadd">Agregar al carrito</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="sitefoot" id="sitefoot"></footer>
+    <div class="scrim" id="scrim"></div>
+    <aside id="cart" aria-label="Carrito">
+        <div class="top">
+            <h2>Tu pedido</h2><div class="topbtns"><button class="clear" id="clear" type="button" hidden>Limpiar</button><button class="x" id="close" aria-label="Cerrar carrito">×</button></div>
+        </div>
+        <div class="items" id="items"></div>
+        <div class="foot">
+            <div class="total"><span>Total</span><span id="total">$0.00</span></div>
+            <input id="name" placeholder="Tu nombre" autocomplete="name">
+            <input id="phone" type="tel" placeholder="Tu teléfono" autocomplete="tel">
+            <select id="delivery" aria-label="Tipo de entrega"></select>
+            <input id="address" placeholder="Dirección o ciudad de entrega" autocomplete="street-address" hidden>
+            <select id="pay" aria-label="Forma de pago"></select>
+            <p class="err" id="cerr" role="alert"></p>
+            <button class="send" id="send">Enviar pedido por WhatsApp</button>
+        </div>
+    </aside>
+
+    <script src="js/config.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
